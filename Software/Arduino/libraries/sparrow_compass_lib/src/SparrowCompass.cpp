@@ -28,13 +28,13 @@ void SparrowCompass::begin(){
   init_modules();
 
   // module test
-  if(mag_module){
+  if(magnetometer){
     #ifdef VERBOSE_OUTPUT
       *usb << "magnetometer ID:";
       *usb << magnetometer->get_id() << "\n";
     #endif
   }
-  if(acc_module){
+  if(accelerometer){
     #ifdef VERBOSE_OUTPUT
       *usb << "accelerometer ID:";
       *usb << accelerometer->get_id() << "\n";
@@ -56,8 +56,8 @@ void SparrowCompass::work(){
   if (loop_time - main_interval_timer > MAIN_INTERVAL){
 
     handle_usb();
-    magnetometer->get_output(orientation.mag);
-    accelerometer->get_output(orientation.acc, orientation.gyr);
+    if(magnetometer) magnetometer->get_output(orientation.mag);
+    if(accelerometer) accelerometer->get_output(orientation.acc, orientation.gyr);
     orientation.plot(usb, plot_mode);
 
     main_interval_timer = millis();
@@ -66,7 +66,7 @@ void SparrowCompass::work(){
   // blink interval
   if (loop_time - blink_interval_timer > BLINK_INTERVAL){
     digitalWrite(DEBUG_LED_Pin, !digitalRead(DEBUG_LED_Pin));
-
+    *usb << "acc status: " << accelerometer->get_status() << "\n";
     blink_interval_timer = millis();
   }
   loop_duration = millis() - loop_time;

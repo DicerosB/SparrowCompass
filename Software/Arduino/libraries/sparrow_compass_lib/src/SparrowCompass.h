@@ -17,9 +17,9 @@
 // enabled device modules (comment unused)
 //#define ENABLE_MOTOR
 //#define ENABLE_GYROSCOPE
-#define ENABLE_GYROSCOPE_ALT
+//#define ENABLE_GYROSCOPE_ALT
 //#define ENABLE_MAGNETOMETER
-#define ENABLE_MAGNETOMETER_ALT
+//#define ENABLE_MAGNETOMETER_ALT
 //#define ENABLE_ACCELEROMETER
 #define ENABLE_ACCELEROMETER_ALT
 //#define ENABLE_GPS
