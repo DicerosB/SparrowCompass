@@ -23,7 +23,7 @@ void SparrowCompass::work(){
 
   // main interval
   if (loop_time - main_interval_timer > MAIN_INTERVAL){
-    sensorHub.update();
+    //sensorHub.update();
     handle_usb();
     main_interval_timer = micros();
   }
@@ -31,6 +31,7 @@ void SparrowCompass::work(){
   // blink interval
   if (loop_time - blink_interval_timer > BLINK_INTERVAL){
     digitalWrite(DEBUG_LED_Pin, !digitalRead(DEBUG_LED_Pin));
+    blink_interval_timer = micros();
   }
   loop_duration = micros() - loop_time;
   loopcounter++;

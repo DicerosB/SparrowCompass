@@ -8,15 +8,15 @@
         {
           "name": "Petzelectronics",
           "architecture": "stm32",
-          "version": "1.0.1",
+          "version": "1.0.0",
           "category": "Contributed",
           "help": {
             "online": "https://github.com/DicerosB/SparrowCompass"
           },
-          "url": "http://127.0.0.1:8000/Petzelectronics-1.0.1.zip",
-          "archiveFileName": "Petzelectronics-1.0.1.zip",
-          "checksum": "SHA-256:2e00f93d501530e22523bee9d8a1ddf32916a97db2ed13887f0b74af71bf92d3",
-          "size": "10773",
+          "url": "http://127.0.0.1:8000/Petzelectronics-1.0.0.zip",
+          "archiveFileName": "Petzelectronics-1.0.0.zip",
+          "checksum": "SHA-256:e4d3ec5b18da0b5e6bd692e60d4040b4f529a016607951150e7daa2b4c5f754f",
+          "size": "9806",
           "boards": [
             {
               "name": "Sparrow Compass"
