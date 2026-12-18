@@ -1,64 +1,35 @@
 #include "sensor_hub.h"
-
 #include "board_profiles.h"
 
-SensorHub::SensorHub(TwoWire* p_i2c)
-    : i2c(p_i2c),
-      _frame{},
-      _modules{},
-      _moduleCount(0),
-      _started(false) {}
 
-SensorHub::~SensorHub() {
-  for (uint8_t i = 0; i < _moduleCount; ++i) {
-    delete _modules[i];
-  }
-}
+SensorHub::SensorHub(TwoWire* p_i2c, SensorConfig* sensors)
+  : i2c(p_i2c),
+    sensors(sensors),
+    frame{},
+    started(false)
+{}
 
-void SensorHub::addModule(SensorModule* module) {
-  if (module == nullptr || _moduleCount >= MAX_MODULES) {
-    return;
-  }
-
-  for (uint8_t i = 0; i < _moduleCount; ++i) {
-    if (_modules[i] == module) {
-      return;
-    }
-  }
-
-  _modules[_moduleCount++] = module;
-}
 
 void SensorHub::begin() {
-  if (_started) {
-    return;
-  }
+  if (started) return;
+  if (sensors->imuModule) sensors->imuModule->begin();
+  if (sensors->magnetometerModule) sensors->magnetometerModule->begin();
+  if (sensors->gnssModule) sensors->gnssModule->begin();
 
-  i2c->begin();
 
-  BoardConfig config(i2c);
-  addModule(config.imuModule);
-  addModule(config.magnetometerModule);
-  addModule(config.gnssModule);
-
-  for (uint8_t i = 0; i < _moduleCount; ++i) {
-    _modules[i]->begin();
-  }
-
-  _started = true;
+  started = true;
 }
 
 void SensorHub::update() {
-  if (!_started) {
-    return;
-  }
+  if (!started) return;
 
   const uint32_t nowUs = micros();
-  for (uint8_t i = 0; i < _moduleCount; ++i) {
-    _modules[i]->poll(nowUs, _frame);
-  }
+  // poll data from sensors
+  if (sensors->imuModule) sensors->imuModule->poll(nowUs, frame);
+  if (sensors->magnetometerModule) sensors->magnetometerModule->poll(nowUs, frame);
+  if (sensors->gnssModule) sensors->gnssModule->poll(nowUs, frame);
 }
 
-SensorFrame SensorHub::getSensorFrame() {
-  return _frame;
+SensorFrame* SensorHub::getSensorFrame() {
+  return &frame;
 }

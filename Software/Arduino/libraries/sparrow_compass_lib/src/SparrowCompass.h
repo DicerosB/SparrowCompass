@@ -14,6 +14,8 @@
 #include <ostream>
 #include "Streaming.h"
 #include "board_profiles.h"
+#include "sensor_hub.h"
+#include "sensor_frame.h"
 
 // project metadata
 #define PROJECT_VERSION "0.0.2"
@@ -32,7 +34,6 @@ const String hello_world_message = F(
 extern "C" {
 #endif
 
-
 class SparrowCompass{
   public:
   
@@ -46,6 +47,7 @@ class SparrowCompass{
 
   TwoWire *i2c;
   USBSerial *usb;
+  SensorConfig sensorConfig;
   SensorHub sensorHub;
 
   void switch_to_bootloader();
@@ -53,6 +55,7 @@ class SparrowCompass{
   void hw_init();
   void init_modules();
   void handle_usb();
+  void print_frame(SensorFrame* frame);
 };
 
 #ifdef __cplusplus

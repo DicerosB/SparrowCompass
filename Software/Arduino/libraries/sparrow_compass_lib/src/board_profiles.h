@@ -1,7 +1,6 @@
 #ifndef _BOARD_PROFILES_H_
 #define _BOARD_PROFILES_H_
 
-#include "sensor_hub.h"
 #include "drivers/lsm9ds1.h"
 #include "drivers/teseo-liv3f.h"
 
@@ -45,10 +44,10 @@
 #define MOT_SENS_B_EXTI_IRQn EXTI15_10_IRQn
 #define MOT_SENS_A_EXTI_IRQn EXTI15_10_IRQn
 
-struct BoardConfig {
-  explicit BoardConfig(TwoWire* i2c)
+struct SensorConfig {
+  explicit SensorConfig(TwoWire* i2c)
       : imuModule(new LSM9DS1(i2c)),
-        magnetometerModule(imuModule),
+        magnetometerModule(nullptr),
         gnssModule(new TESEO_LIV3F(i2c)) {}
 
   SensorModule* imuModule;
